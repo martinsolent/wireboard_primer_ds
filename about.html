@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Wireboard</title>
+<meta name="description" content="Wireboard is a wireframing tool for sketching screens, linking them together and trying them out before you build anything.">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0d1117);--bg2:light-dark(#f6f8fa,#151b23);--border:light-dark(#d1d9e0,#3d444d);
+  --fg:light-dark(#1f2328,#f0f6fc);--muted:light-dark(#59636e,#9198a1);--link:light-dark(#0969da,#4493f8);
+  --btn:light-dark(#f6f8fa,#212830);--btnHover:light-dark(#eff2f5,#262c36);--green:#1f883d;--greenHover:#1a7f37}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans",Helvetica,Arial,sans-serif}
+a{color:var(--link)}
+a:focus-visible,button:focus-visible,video:focus-visible,summary:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+header.top{background:var(--bg2);border-bottom:1px solid var(--border)}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+.hero{padding:48px 20px 40px}
+.brand{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--muted);margin-bottom:12px}
+.brand svg{fill:currentColor}
+h1{font-size:40px;line-height:1.2;margin:0 0 12px;font-weight:600}
+.lede{font-size:20px;color:var(--muted);margin:0 0 24px;max-width:40em}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:6px;border:1px solid var(--border);background:var(--btn);color:var(--fg);font-weight:600;text-decoration:none;font-size:16px}
+.btn:hover{background:var(--btnHover)}
+.btn.primary{background:var(--green);border-color:#1f232826;color:#fff}
+.btn.primary:hover{background:var(--greenHover)}
+.btn svg{fill:currentColor}
+main{padding:40px 0 64px}
+section{margin:0 0 48px}
+h2{font-size:24px;margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid var(--border);font-weight:600}
+h3{font-size:18px;margin:24px 0 4px}
+p{margin:0 0 12px}
+video{display:block;width:100%;border:1px solid var(--border);border-radius:6px;background:#000}
+.cap{color:var(--muted);font-size:14px;margin-top:8px}
+details{border:1px solid var(--border);border-radius:6px;padding:12px 16px;margin-top:16px;background:var(--bg2)}
+summary{cursor:pointer;font-weight:600}
+details p{margin:12px 0 0;font-size:15px}
+ol.steps{padding-left:0;list-style:none;counter-reset:s;margin:0}
+ol.steps li{counter-increment:s;position:relative;padding:0 0 16px 44px}
+ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--bg2);border:1px solid var(--border);font-weight:600;font-size:14px;display:flex;align-items:center;justify-content:center}
+ol.steps strong{display:block}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:16px}
+.card{border:1px solid var(--border);border-radius:6px;padding:16px 20px;background:var(--bg)}
+.card h3{margin-top:0}
+.card p{color:var(--muted);margin:0;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 12px;border:1px solid var(--border);vertical-align:top}
+th{background:var(--bg2)}
+kbd{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg2);border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;padding:2px 6px;white-space:nowrap}
+footer{border-top:1px solid var(--border);background:var(--bg2);color:var(--muted);font-size:14px;padding:24px 0}
+@media (max-width:600px){h1{font-size:30px}.lede{font-size:18px}.actions .btn{width:100%;justify-content:center}th,td{padding:8px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap hero">
+    <div class="brand"><svg width="20" height="20" viewBox="0 0 16 16" aria-hidden="true"><path d="M14.064 0h.186C15.216 0 16 .784 16 1.75v.186a8.752 8.752 0 0 1-2.564 6.186l-.458.459c-.314.314-.641.616-.979.904v3.207c0 .608-.315 1.172-.833 1.49l-2.774 1.707a.749.749 0 0 1-1.11-.418l-.954-3.102a1.214 1.214 0 0 1-.145-.125L3.754 9.816a1.218 1.218 0 0 1-.124-.145L.528 8.717a.749.749 0 0 1-.418-1.11l1.71-2.774A1.748 1.748 0 0 1 3.31 4h3.204c.288-.338.59-.665.904-.979l.459-.458A8.749 8.749 0 0 1 14.064 0ZM8.938 3.623h-.002l-.458.458c-.76.76-1.437 1.598-2.02 2.5l-1.5 2.317 2.143 2.143 2.317-1.5c.902-.583 1.74-1.26 2.499-2.02l.459-.458a7.25 7.25 0 0 0 2.123-5.127V1.75a.25.25 0 0 0-.25-.25h-.186a7.249 7.249 0 0 0-5.125 2.123ZM3.56 14.56c-.732.732-2.334 1.045-3.005 1.148a.234.234 0 0 1-.201-.064.234.234 0 0 1-.064-.201c.103-.671.416-2.273 1.15-3.003a1.502 1.502 0 1 1 2.12 2.12Zm6.94-3.935c-.088.06-.177.118-.266.175l-2.35 1.521.548 1.783 1.949-1.2a.25.25 0 0 0 .119-.213ZM3.678 8.116 5.2 5.766c.058-.09.117-.178.176-.266H3.309a.25.25 0 0 0-.213.119l-1.2 1.95ZM12 5a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z"/></svg>Wireboard</div>
+    <h1>Sketch screens, link them up, try them out</h1>
+    <p class="lede">Wireboard is a wireframing tool for planning an app or website before anyone builds it. Drop components onto screens, connect the screens with links, then click through the result as if it were real.</p>
+    <div class="actions">
+      <a class="btn primary" href="index.html"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.500z"/></svg>Open Wireboard</a>
+      <a class="btn" href="https://github.com/martinsolent/wireboard_primer"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.420 0 8 3.580 8 8a8.013 8.013 0 0 1-5.450 7.590c-.4.080-.55-.17-.55-.38 0-.27.010-1.130.010-2.200 0-.75-.25-1.230-.54-1.480 1.780-.2 3.650-.88 3.650-3.950 0-.88-.31-1.590-.82-2.150.080-.2.360-1.020-.080-2.120 0 0-.67-.22-2.200.82-.64-.18-1.320-.27-2-.27-.68 0-1.360.09-2 .27-1.530-1.030-2.200-.82-2.200-.82-.44 1.100-.16 1.920-.08 2.120-.51.56-.82 1.280-.82 2.150 0 3.060 1.860 3.750 3.640 3.950-.23.2-.44.55-.51 1.070-.46.21-1.610.55-2.330-.66-.15-.24-.6-.83-1.230-.82-.67.010-.27.380.010.53.34.19.73.9.820 1.130.16.45.68 1.310 2.690.94 0 .67.010 1.300.010 1.490 0 .21-.15.450-.55.380A7.995 7.995 0 0 1 0 8c0-4.420 3.580-8 8-8Z"/></svg>View the repository</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+<section aria-labelledby="video-h">
+  <h2 id="video-h">Watch how it works</h2>
+  <video controls preload="metadata" poster="media/wireboard-poster.jpg" aria-describedby="video-note">
+    <source src="media/wireboard-walkthrough.mp4" type="video/mp4">
+    <track kind="captions" src="media/wireboard-walkthrough.vtt" srclang="en" label="English" default>
+    Your browser can't play this video. The same steps are written out below.
+  </video>
+  <p class="cap" id="video-note">A walkthrough of the board, components, links, images, preview and saving, ending with what to do when a project gets heavy. Captions are on by default.</p>
+  <details>
+    <summary>Read the narration</summary>
+    <p>This is Wireboard, a simple tool for sketching screens and linking them together, so you can try out an idea before you build it. Its components come from the Primer design system.</p>
+    <p>Everything sits on one board. Each phone-shaped panel is a screen. Drag the board to move around, scroll or pinch to zoom, and press Fit to see all your screens at once.</p>
+    <p>The list on the left holds the components. Click one to add it to the selected screen, or drag it to exactly where you want it. Start with a phone frame, then add a status bar. It docks to the top and keeps clear of the camera.</p>
+    <p>Click any component to change it. The panel on the right shows its wording, its options, and its size and position. Things snap to a grid, and guides appear when they line up.</p>
+    <p>To link screens, select a button and choose a screen under When clicked, go to. A blue arrow appears on the board to show where it leads.</p>
+    <p>Add image brings in your own pictures. They are shrunk automatically so the project stays small. Stick to public domain images, and note the credit against each one.</p>
+    <p>Press Preview to use your design like a real app. Click the buttons to move between screens, and use Back to return.</p>
+    <p>The Project menu saves your work. Download the project file, export screens as pictures, or save a single page prototype to share. Undo brings back anything you remove by mistake, and the Example button loads a small project to start from.</p>
+    <p>If a project gets heavy, a bar appears under the toolbar. When you see it, download a project file from the Project menu, and think about splitting the work into smaller projects.</p>
+  </details>
+</section>
+
+<section aria-labelledby="start-h">
+  <h2 id="start-h">Getting started</h2>
+  <ol class="steps">
+    <li><strong>Open Wireboard and press Example.</strong>It loads two phone screens that already link to each other. Press Preview to click through them, then Exit preview to get back to the board.</li>
+    <li><strong>Make a screen.</strong>Press + Add screen on the right. It starts empty, the same size as the last screen. Pick a phone frame from the Phone frames group if you want a device outline, then add a status bar.</li>
+    <li><strong>Add components.</strong>Click a component in the left-hand list to drop it on the selected screen, or drag it to where you want it. Everything is grouped: typography, actions, form controls, navigation, feedback, avatars and labels, data display and layout.</li>
+    <li><strong>Change them.</strong>Select a component and use the panel on the right to edit its wording, pick a style, and set its size and position. Arrow keys nudge it, and holding Shift nudges further.</li>
+    <li><strong>Link the screens.</strong>Select a button, link or other component and choose a screen under When clicked, go to. A blue arrow shows the link on the board.</li>
+    <li><strong>Try it.</strong>Press Preview. Click the linked items to move between screens. Escape leaves the preview.</li>
+    <li><strong>Keep your work.</strong>Wireboard saves in your browser as you go, but a downloaded project file is the safe copy. Open Project to download it.</li>
+  </ol>
+</section>
+
+<section aria-labelledby="comp-h">
+  <h2 id="comp-h">What's in the component list</h2>
+  <p>The components follow the Primer design system, so a wireframe looks like a finished interface rather than a pile of grey boxes.</p>
+  <div class="grid">
+    <div class="card"><h3>Basics</h3><p>Headings, text, links, icons and every kind of button, including button groups and segmented controls.</p></div>
+    <div class="card"><h3>Forms</h3><p>Text inputs, search, text areas, selects, checkboxes, radios, toggles, tokens and autocomplete.</p></div>
+    <div class="card"><h3>Navigation</h3><p>Headers, underline tabs, nav lists, menus, breadcrumbs, pagination and tree views.</p></div>
+    <div class="card"><h3>Feedback</h3><p>Banners, dialogs, popovers, tooltips, progress bars, spinners and loading placeholders.</p></div>
+    <div class="card"><h3>Display</h3><p>Tables, timelines, cards, avatars, labels, counters and page headers.</p></div>
+    <div class="card"><h3>Phone frames</h3><p>iPhone and Android frames, plus a status bar that clears the camera on each. Pick the device in the panel.</p></div>
+  </div>
+</section>
+
+<section aria-labelledby="img-h">
+  <h2 id="img-h">Adding pictures</h2>
+  <p>Press Add image, or drag a picture from your computer onto a screen. Dropping it on an existing image, avatar or card swaps the picture in that component.</p>
+  <p>Big files would make a project slow to save and share, so each picture is shrunk to a sensible size and saved as a JPEG, or WebP when it has transparency. The Project menu shows how much your pictures add up to.</p>
+  <p>Use pictures you have the right to use. Public domain collections such as Wikimedia Commons, the Smithsonian Open Access collection, the Met's Open Access images and NASA are good places to look. Sites such as Unsplash and Pexels have their own licence terms, so check them first. Add the source in the Credit field, and Copy picture credits in the Project menu collects them all.</p>
+</section>
+
+<section aria-labelledby="save-h">
+  <h2 id="save-h">Saving and sharing</h2>
+  <table>
+    <thead><tr><th scope="col">Option</th><th scope="col">What you get</th></tr></thead>
+    <tbody>
+      <tr><td>Download project file</td><td>A file you can open again later or send to someone else. Pictures are included.</td></tr>
+      <tr><td>Download prototype page</td><td>One web page with only the preview in it. Anyone can open it and click through your screens.</td></tr>
+      <tr><td>Screens as PNG</td><td>Sharp pictures of one screen or all of them, for documents and slides.</td></tr>
+      <tr><td>Load the example or start blank</td><td>Replaces the board. Undo brings your previous project back.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section aria-labelledby="keys-h">
+  <h2 id="keys-h">Keyboard shortcuts</h2>
+  <table>
+    <thead><tr><th scope="col">Keys</th><th scope="col">What it does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>Ctrl</kbd> or <kbd>Cmd</kbd> + <kbd>Z</kbd></td><td>Undo. Add <kbd>Shift</kbd> to redo.</td></tr>
+      <tr><td><kbd>Ctrl</kbd> or <kbd>Cmd</kbd> + <kbd>C</kbd> then <kbd>V</kbd></td><td>Copy and paste the selected component.</td></tr>
+      <tr><td><kbd>Ctrl</kbd> or <kbd>Cmd</kbd> + <kbd>D</kbd></td><td>Duplicate the selected component.</td></tr>
+      <tr><td><kbd>Ctrl</kbd> or <kbd>Cmd</kbd> + <kbd>A</kbd></td><td>Select everything on the screen.</td></tr>
+      <tr><td><kbd>Delete</kbd></td><td>Remove the selected component.</td></tr>
+      <tr><td>Arrow keys</td><td>Nudge by 1 pixel. Hold <kbd>Shift</kbd> to nudge by 8.</td></tr>
+      <tr><td><kbd>Esc</kbd></td><td>Deselect, or leave the preview.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section aria-labelledby="limits-h">
+  <h2 id="limits-h">Limits to be aware of</h2>
+  <p>Wireboard is a lot for a single web page to carry, and everything happens inside your browser. Most projects will be fine, but a big one can push it. Here is what to watch for.</p>
+  <h3>It can slow down</h3>
+  <p>Every change redraws the board, so a project with many screens, hundreds of components or lots of pictures will start to lag, most of all on an older laptop, a phone or a tablet. If dragging gets sluggish, split the work into several smaller projects.</p>
+  <h3>Large projects can fail to save</h3>
+  <p>A browser only gives a page a few megabytes of storage. When that runs out, the automatic save stops and doesn't tell you. Wireboard shows a coloured bar under the toolbar when a project is getting heavy, and a red one if a save has actually failed. Treat either as a cue to download a project file, and download regularly anyway rather than relying on the automatic copy.</p>
+  <h3>Pictures add weight</h3>
+  <p>They are shrunk on import, but a dozen large photos still add up. The Project menu shows the total. Use fewer pictures, or smaller ones, if the project feels heavy.</p>
+  <h3>Your work stays in one browser</h3>
+  <p>Clearing site data, using a private window, or switching to another browser or device leaves your work behind. In a private window, pictures may not be kept at all. Two tabs save to the same place, and whichever saved last wins, so work in one tab at a time.</p>
+  <h3>Undo has a limit</h3>
+  <p>Undo goes back 100 steps. It is held in memory, so reloading the page clears it.</p>
+  <h3>Exports can fail in some browsers</h3>
+  <p>Screen pictures (PNG) are made by the browser itself and may not work in every one, particularly for very large screens. Chrome, Edge and Firefox are the safest. If one fails, download the prototype page instead.</p>
+  <h3>Older browsers and small screens</h3>
+  <p>An older browser may show the page without its colours or layout. Phones and tablets handle touch dragging and pinch zoom, but anything detailed is much easier with a mouse and a bigger screen.</p>
+  <p>If the page ever freezes or looks wrong, reload it. Your last automatic save is usually still there, but a downloaded project file is the only copy you can rely on.</p>
+</section>
+
+<section aria-labelledby="good-h">
+  <h2 id="good-h">Good to know</h2>
+  <ul>
+    <li>Your work is kept in the browser you used. Clearing that browser's site data removes it, so download a project file for anything you care about.</li>
+    <li>A locked screen can't be changed by accident. Duplicate screen copies a screen with everything on it, including its phone frame. + Add screen makes an empty one.</li>
+    <li>Notes you add to a screen are for you and your team. They don't show in the preview or the exported prototype.</li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Components follow the <a href="https://primer.style">Primer design system</a>, and icons come from <a href="https://primer.style/foundations/icons">Octicons</a>. Wireboard is an independent project and isn't made or endorsed by GitHub.</p>
+    <p><a href="index.html">Open Wireboard</a> · <a href="https://github.com/martinsolent/wireboard_primer">Repository</a> · <a href="https://github.com/martinsolent/wireboard_primer#readme">README</a></p>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,9 @@
+This is Wireboard, a simple tool for sketching screens and linking them together, so you can try out an idea before you build it. Its components come from the Primer design system.
+Everything sits on one board. Each phone-shaped panel is a screen. Drag the board to move around, scroll or pinch to zoom, and press Fit to see all your screens at once.
+The list on the left holds the components. Click one to add it to the selected screen, or drag it to exactly where you want it. Start with a phone frame, then add a status bar. It docks to the top and keeps clear of the camera.
+Click any component to change it. The panel on the right shows its wording, its options, and its size and position. Things snap to a grid, and guides appear when they line up.
+To link screens, select a button and choose a screen under When clicked, go to. A blue arrow appears on the board to show where it leads.
+Add image brings in your own pictures. They are shrunk automatically so the project stays small. Stick to public domain images, and note the credit against each one.
+Press Preview to use your design like a real app. Click the buttons to move between screens, and use Back to return.
+The Project menu saves your work. Download the project file, export screens as pictures, or save a single page prototype to share. Undo brings back anything you remove by mistake, and the Example button loads a small project to start from.
+If a project gets heavy, a bar appears under the toolbar. When you see it, download a project file from the Project menu, and think about splitting the work into smaller projects.
