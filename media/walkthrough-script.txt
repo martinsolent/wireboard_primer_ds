@@ -7,3 +7,7 @@ Add image brings in your own pictures. They are shrunk automatically so the proj
 Press Preview to use your design like a real app. Click the buttons to move between screens, and use Back to return.
 The Project menu saves your work. Download the project file, export screens as pictures, or save a single page prototype to share. Undo brings back anything you remove by mistake, and the Example button loads a small project to start from.
 If a project gets heavy, a bar appears under the toolbar. When you see it, download a project file from the Project menu, and think about splitting the work into smaller projects.
+
+To share a prototype, open the Project menu in Wireboard and choose Download prototype page. You get a single file with all your screens and links inside.
+Next, put that file on GitHub. Make a new repository, upload the file, and call it index.html. Then open Settings, choose Pages, deploy from the main branch, and save. After a minute or two, GitHub shows you a link.
+Send that link to your tester. On their phone, they see just the screen, full width, with no frame, and tap through your links as if it were a real app. On an iPhone, Add to Home Screen gives them full screen. On Android, there is a Full screen button.

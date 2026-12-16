@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:05.724
+To share a prototype, open the Project menu in Wireboard and choose Download prototype page.
+
+00:00:05.724 --> 00:00:09.320
+You get a single file with all your screens and links inside.
+
+00:00:10.300 --> 00:00:12.069
+Next, put that file on GitHub.
+
+00:00:12.069 --> 00:00:15.783
+Make a new repository, upload the file, and call it index.html.
+
+00:00:15.783 --> 00:00:20.029
+Then open Settings, choose Pages, deploy from the main branch, and save.
+
+00:00:20.029 --> 00:00:22.800
+After a minute or two, GitHub shows you a link.
+
+00:00:23.800 --> 00:00:25.399
+Send that link to your tester.
+
+00:00:25.399 --> 00:00:31.847
+On their phone, they see just the screen, full width, with no frame, and tap through your links as if it were a real app.
+
+00:00:31.847 --> 00:00:34.832
+On an iPhone, Add to Home Screen gives them full screen.
+
+00:00:34.832 --> 00:00:37.070
+On Android, there is a Full screen button.
+

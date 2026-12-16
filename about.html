@@ -34,6 +34,7 @@ h3{font-size:18px;margin:24px 0 4px}
 p{margin:0 0 12px}
 video{display:block;width:100%;border:1px solid var(--border);border-radius:6px;background:#000}
 .cap{color:var(--muted);font-size:14px;margin-top:8px}
+section video+.cap{margin-bottom:0}
 details{border:1px solid var(--border);border-radius:6px;padding:12px 16px;margin-top:16px;background:var(--bg2)}
 summary{cursor:pointer;font-weight:600}
 details p{margin:12px 0 0;font-size:15px}
@@ -139,6 +140,18 @@ footer{border-top:1px solid var(--border);background:var(--bg2);color:var(--mute
 <section aria-labelledby="share-h">
   <h2 id="share-h">Sharing a prototype with a user tester</h2>
   <p>A prototype page is a single file, so it can be hosted on GitHub Pages and opened on any phone without installing anything.</p>
+  <video controls preload="metadata" poster="media/wireboard-sharing-poster.jpg" aria-describedby="share-note">
+    <source src="media/wireboard-sharing-overview.mp4" type="video/mp4">
+    <track kind="captions" src="media/wireboard-sharing-overview.vtt" srclang="en" label="English" default>
+    Your browser can't play this video. The same steps are written out below.
+  </video>
+  <p class="cap" id="share-note">A short overview: downloading the page, putting it on GitHub Pages, and what the tester sees on their phone. Captions are on by default.</p>
+  <details>
+    <summary>Read the narration</summary>
+    <p>To share a prototype, open the Project menu in Wireboard and choose Download prototype page. You get a single file with all your screens and links inside.</p>
+    <p>Next, put that file on GitHub. Make a new repository, upload the file, and call it index.html. Then open Settings, choose Pages, deploy from the main branch, and save. After a minute or two, GitHub shows you a link.</p>
+    <p>Send that link to your tester. On their phone, they see just the screen, full width, with no frame, and tap through your links as if it were a real app. On an iPhone, Add to Home Screen gives them full screen. On Android, there is a Full screen button.</p>
+  </details>
   <ol class="steps">
     <li><strong>Download the page.</strong>In Wireboard, open Project and choose Download prototype page. Open it in your own browser first and click through to check the links.</li>
     <li><strong>Create a repository.</strong>On GitHub, make a new repository for the prototype, with a clear name such as <code>checkout-prototype</code>.</li>

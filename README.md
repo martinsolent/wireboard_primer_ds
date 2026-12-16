@@ -42,6 +42,8 @@ Pictures are resized to 1280 pixels on the longest side and saved as JPEG (WebP 
 
 You can turn a Wireboard project into a web page that anyone can open on their own phone, with nothing to install. The page is a single file, so GitHub Pages can host it.
 
+A short video shows the whole process, from downloading the page to what the tester sees on their phone: [Watch the sharing overview](media/wireboard-sharing-overview.mp4). It has captions, and the narration is in `media/walkthrough-script.txt`.
+
 1. **Download the page.** In Wireboard, open **Project** and choose **Download prototype page**. Open it in your own browser first and click through to check the links work.
 2. **Create a repository.** On GitHub, make a new repository for the prototype. Give it a clear name, such as `checkout-prototype`.
 3. **Upload the file.** Choose **Add file**, then **Upload files**, and drop the page in. Rename it `index.html` first so the address stays short. Commit it.
