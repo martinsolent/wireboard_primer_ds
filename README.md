@@ -2,7 +2,7 @@
 
 Wireboard is a wireframing tool that runs in the browser. You drop components onto screens, link the screens together, and click through the result before anything gets built. The components follow the [Primer design system](https://primer.style), so a sketch looks like a real interface.
 
-**[Open Wireboard](https://martinsolent.github.io/wireboard_primer/)** · **[About and walkthrough video](https://martinsolent.github.io/wireboard_primer/about.html)**
+**[Open Wireboard](https://martinsolent.github.io/wireboard_primer/)** · **[About and walkthrough video](https://martinsolent.github.io/wireboard_primer_ds/about.html)**
 
 The whole tool is one file, `index.html`, with no install and no build step.
 
