@@ -322,6 +322,7 @@ button{cursor:pointer}
 .palette h2:first-child,.insp h2:first-child{margin-top:0}
 .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .pitem{display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 2px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);font-size:11.5px;line-height:1.15;text-align:center;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-y}
+.pitem{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .pitem:hover{background:var(--hover);border-color:var(--accent)}
 .pitem svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .ptip{color:var(--muted);font-size:12px;margin:10px 2px 0}
@@ -1572,38 +1573,60 @@ view.addEventListener('wheel', function(ev){
     var b = ev.target.closest('[data-plat]'); if (!b) return;
     plat = b.dataset.plat; try{ localStorage.setItem(PK, plat); }catch(e){} build();
   });
-  var pd = null;
-  function clear(){ if (pd && pd.ghost) pd.ghost.remove(); pd = null; }
-  palette.addEventListener('pointerdown', function(ev){
-    var b = ev.target.closest('.pitem'); if (!b) return;
-    pd = {type:b.dataset.type, sx:ev.clientX, sy:ev.clientY, ghost:null, id:ev.pointerId, mouse:ev.pointerType==='mouse'};
-    if (pd.mouse){ try{ b.setPointerCapture(ev.pointerId); }catch(e){} }
-  });
-  palette.addEventListener('pointermove', function(ev){
+  var pd = null, wired = false;
+  function removeGhosts(){ Array.prototype.forEach.call(document.querySelectorAll('.ghost'), function(g){ g.remove(); }); }
+  function unwire(){
+    if (!wired) return; wired = false;
+    window.removeEventListener('pointermove', onMove, true); window.removeEventListener('pointerup', onUp, true);
+    window.removeEventListener('pointercancel', clear, true); window.removeEventListener('blur', clear);
+    window.removeEventListener('contextmenu', clear, true); document.removeEventListener('keydown', onKey, true);
+    document.removeEventListener('visibilitychange', clear);
+  }
+  function clear(){ removeGhosts(); pd = null; unwire(); }
+  function wire(){
+    if (wired) return; wired = true;
+    window.addEventListener('pointermove', onMove, true); window.addEventListener('pointerup', onUp, true);
+    window.addEventListener('pointercancel', clear, true); window.addEventListener('blur', clear);
+    window.addEventListener('contextmenu', clear, true); document.addEventListener('keydown', onKey, true);
+    document.addEventListener('visibilitychange', clear);
+  }
+  function onKey(ev){ if (ev.key === 'Escape') clear(); }
+  function finish(ev){
+    var type = pd.type, dragged = !!pd.ghost, far = Math.hypot(ev.clientX-pd.sx, ev.clientY-pd.sy) > 10;
+    clear();
+    try{
+      if (dragged){
+        var r = view.getBoundingClientRect();
+        if (ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom) return;
+        var p = toBoard(ev.clientX, ev.clientY), sc = screenAt(p) || scrById(U.scr);
+        addEl(type, sc, Math.max(0,Math.min(sc.w,p.x-sc.x)), Math.max(0,Math.min(sc.h,p.y-sc.y)));
+      } else if (!far){
+        var c = scrById(U.scr), n = c.els.length % 6;
+        var def = TYPES[type], hh = def.h;
+        if (def.mx !== undefined && !def.dock) addEl(type, c, c.w/2, nextY(c) + hh/2);
+        else addEl(type, c, c.w/2 + n*16, Math.min(c.h-hh/2, c.h/3 + n*16));
+      }
+    }catch(e){}
+  }
+  function onMove(ev){
     if (!pd || !pd.mouse || ev.pointerId!==pd.id) return;
+    /* The button was let go somewhere the page did not hear about (outside the window, over a menu). Treat it as a drop. */
+    if (ev.buttons === 0){ finish(ev); return; }
     if (!pd.ghost && Math.hypot(ev.clientX-pd.sx, ev.clientY-pd.sy) > 6){
+      removeGhosts();
       pd.ghost = document.createElement('div'); pd.ghost.className = 'ghost'; pd.ghost.textContent = TYPES[pd.type].label;
       document.body.appendChild(pd.ghost);
     }
     if (pd.ghost){ pd.ghost.style.left = ev.clientX+'px'; pd.ghost.style.top = ev.clientY+'px'; }
-  });
-  palette.addEventListener('pointerup', function(ev){
-    if (!pd || ev.pointerId!==pd.id) return;
-    var type = pd.type, dragged = !!pd.ghost, far = Math.hypot(ev.clientX-pd.sx, ev.clientY-pd.sy) > 10;
+  }
+  function onUp(ev){ if (!pd || ev.pointerId!==pd.id) return; finish(ev); }
+  palette.addEventListener('pointerdown', function(ev){
+    var b = ev.target.closest('.pitem'); if (!b) return;
     clear();
-    if (dragged){
-      var r = view.getBoundingClientRect();
-      if (ev.clientX<r.left||ev.clientX>r.right||ev.clientY<r.top||ev.clientY>r.bottom) return;
-      var p = toBoard(ev.clientX, ev.clientY), s = screenAt(p) || scrById(U.scr);
-      addEl(type, s, Math.max(0,Math.min(s.w,p.x-s.x)), Math.max(0,Math.min(s.h,p.y-s.y)));
-    } else if (!far){
-      var c = scrById(U.scr), n = c.els.length % 6;
-      var def = TYPES[type], hh = def.h;
-      if (def.mx !== undefined && !def.dock) addEl(type, c, c.w/2, nextY(c) + hh/2);
-      else addEl(type, c, c.w/2 + n*16, Math.min(c.h-hh/2, c.h/3 + n*16));
-    }
+    pd = {type:b.dataset.type, sx:ev.clientX, sy:ev.clientY, ghost:null, id:ev.pointerId, mouse:ev.pointerType==='mouse'};
+    wire();
   });
-  palette.addEventListener('pointercancel', clear);
+  palette.addEventListener('dragstart', function(ev){ ev.preventDefault(); });
 })();
 
 /* ---------- Toolbar ---------- */
