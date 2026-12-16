@@ -263,6 +263,18 @@ kbd{display:inline-flex;align-items:center;justify-content:center;min-width:24px
 .sb-flat{padding-top:6px;--rh:24px;font-size:15px}.sb-flat .sb-gap{width:0}
 .sb-flat .sb-l{justify-content:flex-start;padding-left:20px}.sb-flat .sb-r{justify-content:flex-end;padding-right:20px}
 .sb-l,.sb-r{height:var(--rh);flex-basis:0}
+
+/* Phones: bare screen, full width, slim bar */
+.pl-fs{margin-left:8px}
+.pl-ios{display:flex;align-items:center;gap:10px;flex:none;padding:6px 12px;background:#2b3a67;color:#fff;font-size:12px}
+.pl-ios button{white-space:nowrap;font:inherit;color:inherit;background:transparent;border:1px solid #8aa0d8;border-radius:6px;padding:2px 10px;margin-left:auto;cursor:pointer}
+.pl.phone .pl-wrap{padding:0;align-items:flex-start;-webkit-overflow-scrolling:touch}
+.pl.phone .pl-sizer{margin:0 auto;box-shadow:none}
+.pl.phone .pl-bar{padding:4px 8px;gap:6px;padding-top:max(4px,env(safe-area-inset-top))}
+.pl.phone .pl-bar button{padding:4px 10px;min-height:36px}
+.pl.phone .pl-title,.pl.phone .pl-tip{display:none}
+.pl.phone .pl-fs{margin-left:auto}
+.pl.bare [class*="t-bezel"]{display:none}
 </style>
 
 <style>
@@ -1694,21 +1706,48 @@ function playerRuntime(host, data, startId, onExit){
   back.type = 'button';
   if (onExit){ var ex = mk('button','','✕ Exit preview'); ex.type = 'button'; ex.onclick = onExit; bar.appendChild(ex); }
   bar.appendChild(back); bar.appendChild(title); bar.appendChild(tip);
-  sizer.appendChild(stage); wrap.appendChild(sizer); host.appendChild(bar); host.appendChild(wrap);
+  var fsb = null, onFs = null;
+  if (!onExit && document.fullscreenEnabled){
+    fsb = mk('button','pl-fs','Full screen'); fsb.type = 'button';
+    fsb.onclick = function(){ try{ if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); }catch(e){} };
+    onFs = function(){ fsb.textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen'; setTimeout(fitStage, 50); };
+    document.addEventListener('fullscreenchange', onFs); bar.appendChild(fsb);
+  }
+  sizer.appendChild(stage); wrap.appendChild(sizer); host.appendChild(bar);
+  var iosTip = !onExit && /iPhone|iPad|iPod/.test(navigator.userAgent) && !navigator.standalone && !document.fullscreenEnabled;
+  try{ if (iosTip && sessionStorage.getItem('wb-ios-tip')) iosTip = false; }catch(e){}
+  if (iosTip){
+    var tp = mk('div','pl-ios','To use this full screen, tap the Share button, then Add to Home Screen.'), tx = mk('button','','Got it');
+    tx.type = 'button'; tx.onclick = function(){ tp.remove(); try{ sessionStorage.setItem('wb-ios-tip','1'); }catch(e){} fitStage(); };
+    tp.appendChild(tx); host.appendChild(tp);
+  }
+  host.appendChild(wrap);
   var histo = [], cur = null;
+  function isPhone(){
+    try{
+      if (/[?&]view=desktop/.test(location.search)) return false;
+      if (/[?&]view=phone/.test(location.search)) return true;
+      return matchMedia('(pointer:coarse)').matches && Math.min(window.innerWidth, window.innerHeight) < 600;
+    }catch(e){ return false; }
+  }
   function fitStage(){
     var s = data[cur]; if (!s) return;
-    var aw = wrap.clientWidth-24, ah = wrap.clientHeight-24, k = Math.min(aw/s.w, 1);
-    if (s.h*k > ah && s.h/s.w <= 2.3) k = Math.min(k, ah/s.h);
+    var ph = isPhone(), c = ph && s.c ? s.c : null, w = c ? c[2] : s.w, h = c ? c[3] : s.h, inn = stage.firstChild;
+    host.classList.toggle('phone', ph); host.classList.toggle('bare', !!c);
+    if (inn){ inn.style.left = (c ? -c[0] : 0)+'px'; inn.style.top = (c ? -c[1] : 0)+'px'; }
+    var pad = ph ? 0 : 12, aw = wrap.clientWidth-2*pad, ah = wrap.clientHeight-2*pad, k;
+    if (ph){ k = Math.min(aw/w, 1.6); }
+    else { k = Math.min(aw/w, 1); if (h*k > ah && h/w <= 2.3) k = Math.min(k, ah/h); }
     k = Math.max(k, 0.05);
-    stage.style.width = s.w+'px'; stage.style.height = s.h+'px'; stage.style.transform = 'scale('+k+')';
-    stage.style.borderRadius = (s.r||0)+'px'; sizer.style.borderRadius = ((s.r||0)*k)+'px';
-    sizer.style.width = (s.w*k)+'px'; sizer.style.height = (s.h*k)+'px';
+    stage.style.width = w+'px'; stage.style.height = h+'px'; stage.style.transform = 'scale('+k+')';
+    var r = c ? 0 : (s.r||0);
+    stage.style.borderRadius = r+'px'; sizer.style.borderRadius = (r*k)+'px';
+    sizer.style.width = (w*k)+'px'; sizer.style.height = (h*k)+'px';
   }
   function show(id, push){
     if (!data[id]) return;
     if (push && cur) histo.push(cur);
-    cur = id; stage.innerHTML = data[id].html; title.textContent = data[id].name;
+    cur = id; stage.innerHTML = '<div class="pl-in" style="position:absolute;left:0;top:0;width:'+data[id].w+'px;height:'+data[id].h+'px">'+data[id].html+'</div>'; title.textContent = data[id].name;
     back.disabled = !histo.length; wrap.scrollTop = 0; fitStage();
   }
   back.onclick = function(){ if (histo.length) show(histo.pop(), false); };
@@ -1722,11 +1761,17 @@ function playerRuntime(host, data, startId, onExit){
   });
   window.addEventListener('resize', fitStage);
   show(startId, false);
-  return { stop:function(){ window.removeEventListener('resize', fitStage); host.innerHTML = ''; host.className = ''; } };
+  return { stop:function(){ window.removeEventListener('resize', fitStage); if (onFs) document.removeEventListener('fullscreenchange', onFs); host.innerHTML = ''; host.className = ''; } };
 }
 function playerData(){
   var d = {}; IMGMODE = 'data';
-  S.screens.forEach(function(s){ d[s.id] = {name:s.name, w:s.w, h:s.h, r:devRadius(s), html:s.els.map(function(e){ return elHTML(e,true); }).join('')}; });
+  S.screens.forEach(function(s){
+    var ins = insetOf(s), crop = null;
+    if (ins){
+      var sb = null; s.els.forEach(function(e){ if (e.type==='statusBar') sb = e; });
+      var cy = sb ? sb.y + sb.h : ins; crop = [ins, cy, s.w - 2*ins, s.h - cy - ins];
+    }
+    d[s.id] = {name:s.name, w:s.w, h:s.h, r:devRadius(s), c:crop, html:s.els.map(function(e){ return elHTML(e,true); }).join('')}; });
   IMGMODE = 'blob';
   return d;
 }
@@ -1737,8 +1782,8 @@ $('b-prev').onclick = openPreview;
 
 function prototypeHTML(){
   var json = JSON.stringify(playerData()).replace(/</g,'\\u003c');
-  return '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+esc(S.name)+'</title>'+
-    '<style>html,body{height:100%;margin:0}'+$('wf-css').textContent+'</style></head><body><div id="app"></div>'+
+  return '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="'+esc(S.name)+'"><meta name="theme-color" content="#1d1f24"><title>'+esc(S.name)+'</title>'+
+    '<style>html,body{height:100%;margin:0;background:#33363d;overscroll-behavior:none;-webkit-text-size-adjust:100%}'+$('wf-css').textContent+'</style></head><body><div id="app"></div>'+
     '<scr'+'ipt>('+playerRuntime.toString()+')(document.getElementById("app"),'+json+','+JSON.stringify(startId())+');</scr'+'ipt></body></html>';
 }
 

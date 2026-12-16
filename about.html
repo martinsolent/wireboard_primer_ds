@@ -49,6 +49,7 @@ table{border-collapse:collapse;width:100%;font-size:15px}
 th,td{text-align:left;padding:8px 12px;border:1px solid var(--border);vertical-align:top}
 th{background:var(--bg2)}
 kbd{font:12px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg2);border:1px solid var(--border);border-bottom-width:2px;border-radius:6px;padding:2px 6px;white-space:nowrap}
+code{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--bg2);border:1px solid var(--border);border-radius:6px;padding:1px 5px}
 footer{border-top:1px solid var(--border);background:var(--bg2);color:var(--muted);font-size:14px;padding:24px 0}
 @media (max-width:600px){h1{font-size:30px}.lede{font-size:18px}.actions .btn{width:100%;justify-content:center}th,td{padding:8px}}
 </style>
@@ -61,7 +62,7 @@ footer{border-top:1px solid var(--border);background:var(--bg2);color:var(--mute
     <p class="lede">Wireboard is a wireframing tool for planning an app or website before anyone builds it. Drop components onto screens, connect the screens with links, then click through the result as if it were real.</p>
     <div class="actions">
       <a class="btn primary" href="index.html"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.5v11l9-5.500z"/></svg>Open Wireboard</a>
-      <a class="btn" href="https://github.com/martinsolent/wireboard_primer"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.420 0 8 3.580 8 8a8.013 8.013 0 0 1-5.450 7.590c-.4.080-.55-.17-.55-.38 0-.27.010-1.130.010-2.200 0-.75-.25-1.230-.54-1.480 1.780-.2 3.650-.88 3.650-3.950 0-.88-.31-1.590-.82-2.150.080-.2.360-1.020-.080-2.120 0 0-.67-.22-2.200.82-.64-.18-1.320-.27-2-.27-.68 0-1.360.09-2 .27-1.530-1.030-2.200-.82-2.200-.82-.44 1.100-.16 1.920-.08 2.120-.51.56-.82 1.280-.82 2.150 0 3.060 1.860 3.750 3.640 3.950-.23.2-.44.55-.51 1.070-.46.21-1.610.55-2.330-.66-.15-.24-.6-.83-1.230-.82-.67.010-.27.380.010.53.34.19.73.9.820 1.130.16.45.68 1.310 2.690.94 0 .67.010 1.300.010 1.490 0 .21-.15.450-.55.380A7.995 7.995 0 0 1 0 8c0-4.420 3.580-8 8-8Z"/></svg>View the repository</a>
+      <a class="btn" href="https://github.com/martinsolent/wireboard_primer_ds"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.420 0 8 3.580 8 8a8.013 8.013 0 0 1-5.450 7.590c-.4.080-.55-.17-.55-.38 0-.27.010-1.130.010-2.200 0-.75-.25-1.230-.54-1.480 1.780-.2 3.650-.88 3.650-3.950 0-.88-.31-1.590-.82-2.150.080-.2.360-1.020-.080-2.120 0 0-.67-.22-2.200.82-.64-.18-1.320-.27-2-.27-.68 0-1.360.09-2 .27-1.530-1.030-2.200-.82-2.200-.82-.44 1.100-.16 1.920-.08 2.120-.51.56-.82 1.280-.82 2.150 0 3.060 1.860 3.750 3.640 3.950-.23.2-.44.55-.51 1.070-.46.21-1.610.55-2.330-.66-.15-.24-.6-.83-1.230-.82-.67.010-.27.380.010.53.34.19.73.9.820 1.130.16.45.68 1.310 2.690.94 0 .67.010 1.300.010 1.490 0 .21-.15.450-.55.380A7.995 7.995 0 0 1 0 8c0-4.420 3.580-8 8-8Z"/></svg>View the repository</a>
     </div>
   </div>
 </header>
@@ -128,11 +129,36 @@ footer{border-top:1px solid var(--border);background:var(--bg2);color:var(--mute
     <thead><tr><th scope="col">Option</th><th scope="col">What you get</th></tr></thead>
     <tbody>
       <tr><td>Download project file</td><td>A file you can open again later or send to someone else. Pictures are included.</td></tr>
-      <tr><td>Download prototype page</td><td>One web page with only the preview in it. Anyone can open it and click through your screens.</td></tr>
+      <tr><td>Download prototype page</td><td>One web page with only the preview in it. Anyone can open it and click through your screens. On phones it drops the frame and fills the screen.</td></tr>
       <tr><td>Screens as PNG</td><td>Sharp pictures of one screen or all of them, for documents and slides.</td></tr>
       <tr><td>Load the example or start blank</td><td>Replaces the board. Undo brings your previous project back.</td></tr>
     </tbody>
   </table>
+</section>
+
+<section aria-labelledby="share-h">
+  <h2 id="share-h">Sharing a prototype with a user tester</h2>
+  <p>A prototype page is a single file, so it can be hosted on GitHub Pages and opened on any phone without installing anything.</p>
+  <ol class="steps">
+    <li><strong>Download the page.</strong>In Wireboard, open Project and choose Download prototype page. Open it in your own browser first and click through to check the links.</li>
+    <li><strong>Create a repository.</strong>On GitHub, make a new repository for the prototype, with a clear name such as <code>checkout-prototype</code>.</li>
+    <li><strong>Upload the file.</strong>Choose Add file, then Upload files. Rename the page <code>index.html</code> first so the address stays short, then commit it.</li>
+    <li><strong>Turn on GitHub Pages.</strong>Open the repository's Settings, then Pages. Under Build and deployment, choose Deploy from a branch, pick the <code>main</code> branch and the root folder, and save.</li>
+    <li><strong>Wait for the address.</strong>After a minute or two the Pages settings show the live link, which looks like <code>https://your-username.github.io/checkout-prototype/</code>. Open it to check.</li>
+    <li><strong>Send the link.</strong>Share it by message or email, or as a QR code the tester can scan. Try it on your own phone before the session.</li>
+  </ol>
+  <h3>What the tester sees</h3>
+  <p>On a phone the prototype shows the bare screen at full width, without the phone frame or the fake status bar, because the real phone already has them. On a laptop the frame stays.</p>
+  <h3>Full screen on the tester's device</h3>
+  <p><strong>iPhone:</strong> Safari can't go full screen from a button. Tap the Share button, then Add to Home Screen, and open the prototype from the new icon. A short tip on the page says this. <strong>Android:</strong> tap Full screen in the bar at the top of the prototype.</p>
+  <h3>Updating it</h3>
+  <p>Download the page again and upload it over the old <code>index.html</code> in the repository, with the same name, then commit. The live page refreshes after a minute or so. Testers may need to reload it.</p>
+  <h3>Things to know</h3>
+  <ul>
+    <li>A repository that serves a public page is open to anyone with the link, so keep real names, photos and personal details out of the design.</li>
+    <li>Add <code>?view=phone</code> to the end of the address to see the phone layout on a laptop. Add <code>?view=desktop</code> to force the framed view on a phone.</li>
+    <li>To host several prototypes, make one repository for each, or put each page in its own folder in one repository.</li>
+  </ul>
 </section>
 
 <section aria-labelledby="keys-h">
@@ -184,7 +210,7 @@ footer{border-top:1px solid var(--border);background:var(--bg2);color:var(--mute
 <footer>
   <div class="wrap">
     <p>Components follow the <a href="https://primer.style">Primer design system</a>, and icons come from <a href="https://primer.style/foundations/icons">Octicons</a>. Wireboard is an independent project and isn't made or endorsed by GitHub.</p>
-    <p><a href="index.html">Open Wireboard</a> · <a href="https://github.com/martinsolent/wireboard_primer">Repository</a> · <a href="https://github.com/martinsolent/wireboard_primer#readme">README</a></p>
+    <p><a href="index.html">Open Wireboard</a> · <a href="https://github.com/martinsolent/wireboard_primer_ds">Repository</a> · <a href="https://github.com/martinsolent/wireboard_primer_ds#readme">README</a></p>
   </div>
 </footer>
 </body>
